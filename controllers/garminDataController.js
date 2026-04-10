@@ -358,7 +358,7 @@ async function getHistory(req, res){
       },
       {
         $group: {
-          _id: null,
+          _id: "$user_id",
           avg_steps: { $avg: "$steps" },
           avg_heart_rate: { $avg: "$avg_heart_rate" },
           avg_stress: { $avg: "$stress_avg" },

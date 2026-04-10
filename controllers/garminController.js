@@ -100,6 +100,4 @@ module.exports = {
   requestToken,
   callback,
   ConnctedStatus,
-  getHistory
-
 };
