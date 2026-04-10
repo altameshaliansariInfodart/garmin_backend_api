@@ -338,7 +338,8 @@ FitZen Team`;
 
 async function getHistory(req, res){
   try {
-    const { user_id, start_date, end_date } = req.query;
+    const user_id = req.user.user_id;
+    const { start_date, end_date } = req.query;
 
     if (!user_id || !start_date || !end_date) {
       return res.status(400).json({
