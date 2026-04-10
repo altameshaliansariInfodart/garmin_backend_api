@@ -336,11 +336,57 @@ FitZen Team`;
   }
 }
 
+async function getHistory(req, res){
+  try {
+    const { user_id, start_date, end_date } = req.query;
+
+    if (!user_id || !start_date || !end_date) {
+      return res.status(400).json({
+        message: "user_id, start_date, end_date required"
+      });
+    }
+
+    const data = await GarminDailySummary.aggregate([
+      {
+        $match: {
+          user_id: Number(user_id),
+          calendar_date: {
+            $gte: new Date(start_date),
+            $lte: new Date(end_date)
+          }
+        }
+      },
+      {
+        $group: {
+          _id: null,
+          avg_steps: { $avg: "$steps" },
+          avg_heart_rate: { $avg: "$avg_heart_rate" },
+          avg_stress: { $avg: "$stress_avg" },
+          avg_kcal: { $avg: "$active_kcal" },
+          avg_distance: { $avg: "$distance_meters" },
+          total_days: { $sum: 1 }
+        }
+      }
+    ]);
+
+    return res.json({
+      success: true,
+      data: data[0] || {}
+    });
+
+  } catch (error) {
+    console.error("History API Error:", error);
+    res.status(500).json({ message: "Server Error" });
+  }
+};
+
+
 module.exports = {
   getSummary,
   getHeartRate,
   getBloodPressure,
   checkEmail,
   calculateAvgHeartRateForDate,
-  getLatestBloodPressure
+  getLatestBloodPressure,
+  getHistory
 };

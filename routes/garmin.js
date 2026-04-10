@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { authMiddleware } = require('../middlewares/authMiddleware');
 const { requestToken, callback, ConnctedStatus } = require('../controllers/garminController');
-const { checkEmail, getSummary, getHeartRate, getBloodPressure } = require('../controllers/garminDataController');
+const { checkEmail, getSummary, getHeartRate, getBloodPressure, getHistory } = require('../controllers/garminDataController');
 
 router.get('/request-token', authMiddleware, requestToken);
 router.get('/callback', callback);
@@ -11,5 +11,6 @@ router.get('/summary', authMiddleware, getSummary);
 router.get('/heart-rate', authMiddleware, getHeartRate);
 router.get('/bp', authMiddleware, getBloodPressure);
 router.post('/checkEmail', checkEmail);
+router.get('/getHistory', authMiddleware, getHistory);
 
 module.exports = router;

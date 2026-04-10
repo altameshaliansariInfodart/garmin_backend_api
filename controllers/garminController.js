@@ -99,6 +99,7 @@ async function ConnctedStatus(req, res) {
 module.exports = {
   requestToken,
   callback,
-  ConnctedStatus
+  ConnctedStatus,
+  getHistory
 
 };
